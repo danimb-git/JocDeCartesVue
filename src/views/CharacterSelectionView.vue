@@ -104,7 +104,6 @@ onUnmounted(() => {
 .character-selection {
   font-family: Arial, Helvetica, sans-serif;
   font-size: small;
-  background: #f4f4f9;
   min-height: 100%;
   padding: 20px 0;
   display: flex;

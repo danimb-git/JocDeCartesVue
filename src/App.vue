@@ -14,10 +14,10 @@ const canOpenFightArena = computed(() => {
 <template>
   <header>
     <nav>
-      <RouterLink to="/charactercreation">Character creation</RouterLink>
-      <RouterLink to="/">Character selection</RouterLink>
-      <RouterLink v-if="canOpenFightArena" to="/fightarena">Fight arena</RouterLink>
-      <span v-else class="disabled-link">Fight arena</span>
+      <RouterLink to="/charactercreation" class="nav-link">Creation</RouterLink>
+      <RouterLink to="/" class="nav-link">Selection</RouterLink>
+      <RouterLink v-if="canOpenFightArena" to="/fightarena" class="nav-link">Fight Arena</RouterLink>
+      <span v-else class="nav-link disabled-link">Fight Arena</span>
     </nav>
   </header>
 
@@ -26,39 +26,56 @@ const canOpenFightArena = computed(() => {
 
 <style scoped>
 header {
+  font-family: Arial, Helvetica, sans-serif;
   width: 100%;
-  background-color: #1f2937;
-  padding: 16px 0;
+  background: #1a1a2e;
   display: flex;
   justify-content: center;
-  align-items: center;
+  border-bottom: 2px solid #fcd64d;
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
 nav {
-  width: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 100px;
-  margin-top: 0;
+  gap: 40px;
+  flex-wrap: wrap;
 }
 
-nav a.router-link-exact-active {
-  color: #ffffff;
-}
-
-nav a.router-link-exact-active:hover {
-  background-color: transparent;
-}
-
-nav a {
-  color: #ffffff;
+.nav-link {
+  color: #b0b0c0;
   text-decoration: none;
-  padding: 0;
+  padding: 14px 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+
+.nav-link:hover {
+  color: #fcd64d;
+}
+
+.nav-link.router-link-exact-active {
+  color: #fcd64d;
 }
 
 .disabled-link {
-  color: #9ca3af;
+  color: #4a4a5a;
   cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  nav {
+    gap: 16px;
+  }
+
+  .nav-link {
+    padding: 10px 6px;
+    font-size: 0.8rem;
+  }
 }
 </style>

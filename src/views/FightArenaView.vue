@@ -411,4 +411,81 @@ onMounted(initFight)
   opacity: 1;
   pointer-events: auto;
 }
+
+/* ---- Responsive ---- */
+@media (max-width: 950px) {
+  .fight {
+    margin: 20px 40px;
+    width: calc(100vw - 80px);
+    height: auto;
+    min-height: calc(100vh - 100px);
+  }
+}
+
+@media (max-width: 750px) {
+  .fight {
+    min-height: calc(100vh + 50px);
+  }
+}
+
+@media (max-width: 650px) {
+  .fight {
+    margin: 10px;
+    width: calc(100vw - 60px);
+    min-height: auto;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 10px;
+    border-width: 6px;
+  }
+
+  .pokemon-fight {
+    position: static;
+    flex-direction: column !important;
+    align-items: center !important;
+    padding: 0;
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .pokemon-bottom-left,
+  .pokemon-top-right {
+    bottom: auto;
+    left: auto;
+    top: auto;
+    right: auto;
+  }
+
+  .pokemon-moves-list {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .battle-message {
+    position: fixed;
+    max-width: 85%;
+    z-index: 50;
+  }
+}
+
+@media (max-width: 350px) {
+  .fight {
+    border-width: 4px;
+    padding: 10px 5px;
+    margin: 5px;
+    width: calc(100vw - 10px);
+  }
+
+  .pokemon-moves-list {
+    padding: 10px;
+  }
+
+  .move-button {
+    font-size: 0.75rem;
+    padding: 5px 8px;
+  }
+}
 </style>
