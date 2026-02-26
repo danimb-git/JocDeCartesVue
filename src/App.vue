@@ -6,6 +6,8 @@ import { selectionState } from "./selectionState";
 
 const route = useRoute();
 
+// Computed que determina si el enlace a Fight Arena debe estar activo.
+// Solo devuelve true cuando estamos en la vista de selección Y hay exactamente 2 personajes seleccionados.
 const canOpenFightArena = computed(() => {
   return route.name === "characterselection" && selectionState.selectedCount === 2;
 });
@@ -16,7 +18,9 @@ const canOpenFightArena = computed(() => {
     <nav>
       <RouterLink to="/charactercreation" class="nav-link">Creation</RouterLink>
       <RouterLink to="/" class="nav-link">Selection</RouterLink>
+      <!-- Si canOpenFightArena es true, muestra un RouterLink funcional que permite navegar a Fight Arena -->
       <RouterLink v-if="canOpenFightArena" to="/fightarena" class="nav-link">Fight Arena</RouterLink>
+      <!-- Si no, muestra un <span> deshabilitado visualmente que no permite la navegación -->
       <span v-else class="nav-link disabled-link">Fight Arena</span>
     </nav>
   </header>

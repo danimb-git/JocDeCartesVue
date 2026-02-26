@@ -1,8 +1,10 @@
 <script setup>
 import { computed, reactive, ref } from "vue";
 import { useRouter } from "vue-router";
+// Importa el catálogo completo de movimientos desde el JSON local (cada movimiento tiene id, name, accuracy, power, type)
 import movesCatalog from "../data/moves.json";
 
+// Número fijo de slots de movimientos que puede tener un personaje
 const MOVE_SLOT_COUNT = 4;
 const API_URL = "https://retoolapi.dev/LaiHmW/data";
 const router = useRouter();
@@ -39,7 +41,9 @@ const pokemonForm = reactive({
   speed: null,
 });
 
+// Array de 4 posiciones que almacena el ID del movimiento asignado a cada slot (null = vacío)
 const moveSlots = ref(Array.from({ length: MOVE_SLOT_COUNT }, () => null));
+// Índice del slot que tiene el <select> desplegado actualmente (null = ninguno abierto)
 const activeMoveSlotIndex = ref(null);
 
 const secondaryTypeOptions = computed(() => {
@@ -50,6 +54,8 @@ const secondaryTypeOptions = computed(() => {
   return pokemonTypes.filter((type) => type !== pokemonForm.primaryType);
 });
 
+// Computed que transforma los IDs de moveSlots en objetos movimiento completos del catálogo.
+// Filtra los slots vacíos (null). Se usa al enviar el formulario para obtener los nombres.
 const selectedMoves = computed(() => {
   return moveSlots.value
     .map((moveId) => movesCatalog.find((move) => move.id === moveId))
@@ -68,15 +74,22 @@ const cardStyle = computed(() => {
   };
 });
 
+// Abre el <select> del slot clicado guardando su índice en activeMoveSlotIndex.
+// Esto hace que el v-if del template muestre el desplegable solo para ese slot.
 const openMoveSelector = (slotIndex) => {
   activeMoveSlotIndex.value = slotIndex;
 };
 
+// Asigna el movimiento elegido al slot correspondiente.
+// Convierte el valor del <select> (string) a número y lo guarda en moveSlots.
+// Si el usuario elige la opción vacía, pone null. Luego cierra el selector.
 const setSlotMove = (slotIndex, moveIdValue) => {
   moveSlots.value[slotIndex] = moveIdValue ? Number(moveIdValue) : null;
   activeMoveSlotIndex.value = null;
 };
 
+// Rellena los 4 slots con movimientos aleatorios del catálogo.
+// Baraja una copia del catálogo, toma los primeros 4 y asigna sus IDs a moveSlots.
 const randomMoves = () => {
   const shuffledMoves = [...movesCatalog].sort(() => Math.random() - 0.5);
   const randomSelection = shuffledMoves.slice(0, MOVE_SLOT_COUNT);
@@ -100,6 +113,7 @@ const createPokemon = async () => {
     defense: pokemonForm.defense,
     hp: pokemonForm.hp,
     speed: pokemonForm.speed,
+    // Convierte los movimientos seleccionados a un string de nombres separados por comas para enviar a la API
     moves: selectedMoves.value.map((move) => move.name).join(", "),
   };
 
@@ -252,11 +266,13 @@ const createPokemon = async () => {
       <!-- Moves -->
       <div class="card-moves-container">
         <div class="card-moves-grid">
+          <!-- Itera sobre los 4 slots de movimientos. Cada slot muestra un botón y, opcionalmente, un select -->
           <div
             v-for="(moveId, index) in moveSlots"
             :key="index"
             class="card-move-slot-item"
           >
+            <!-- Botón del slot: muestra el nombre del movimiento o un placeholder. Al clicar, abre el selector -->
             <button
               type="button"
               class="card-input card-move-button"
@@ -270,6 +286,8 @@ const createPokemon = async () => {
               }}
             </button>
 
+            <!-- Select que solo se muestra cuando este slot es el activo (v-if).
+                 Al cambiar la opción, llama a setSlotMove para guardar el movimiento y cerrar el selector -->
             <select
               v-if="activeMoveSlotIndex === index"
               class="card-move-select"

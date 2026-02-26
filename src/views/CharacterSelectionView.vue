@@ -39,6 +39,10 @@ const selectedPokemonData = computed(() => {
     .map((entry) => entry.pokemon)
 })
 
+// Watch que sincroniza la selección local con el estado global (selectionState).
+// Cada vez que el usuario selecciona o deselecciona una carta, se actualiza
+// selectedCount y selectedPokemons, lo que permite a App.vue reaccionar y
+// habilitar/deshabilitar el enlace a Fight Arena.
 watch(
   selectedPokemonData,
   (selectedPokemons) => {
